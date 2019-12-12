@@ -1,0 +1,1 @@
+Systems are Java classes with code triggered by [events](https://github.com/PAndaContron/TutorialEventsInteractions). Systems must extend the `org.terasology.entitySystem.systems.BaseComponentSystem` class and have the `@RegisterSystem` annotation. 
