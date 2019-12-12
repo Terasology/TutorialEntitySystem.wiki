@@ -15,6 +15,7 @@ Each component contains its own information, described in [[Creating Components]
 | Java                                   | JSON             |
 |----------------------------------------|------------------|
 | double, float, int, long, byte, short  | number           |
+| boolean                                | boolean          |
 | String                                 | string           |
 | Enum                                   | string           |
 | Map<String, T>                         | object           |
