@@ -2,6 +2,23 @@ Systems are Java classes with code triggered by [events](https://github.com/PAnd
 
 There are far less restrictions on system classes than components. Although event handling methods must be public and cannot be static, private and/or static helper methods are allowed. Any types of variables are allowed, however, they should be used primarily for constants. Data should not be stored in variables in system classes because it does not get saved and because it violates the ECS. It's also very important to keep in mind that systems are internally instantiated, not used statically, so instance methods and variables are almost always used.
 
+## Inherited methods
+
+The `BaseComponentSystem` class defines several methods which can be overridden to perform actions at important points in the game. All of these methods are void and take no arguments.
+
+* `initialise` - Called to initialize the system. Other systems may not necessarily be initialized yet, so avoid interacting with them. This method should be used only for initialization within this system.
+* `preBegin` - Called after all systems are initialized but before the game is loaded.
+* `postBegin` - Called after the game is loaded, right before the first frame.
+* `preSave` - Called before the game is saved (potentially after shutdown).
+* `postSave` - Called after the game is saved.
+* `shutdown` - Called right before the game shuts down.
+
+## Event handlers
+
+The main way in which systems perform actions is in reaction to events. This is accomplished through methods which receive events, called handlers. In general, an event handler should have an event as its first parameter followed by a parameter for each component the entity sending the event must have in order to trigger the handler. Most importantly, in order to be recognized as an event handler, the method must be annotated with `@ReceiveEvent`. More information on events can be found [here](https://github.com/PAndaContron/TutorialEventsInteractions).
+
 ## The `@In` annotation
 
-Often, one system needs to access the methods in another system in order to do things like place blocks, access entities, etc. However, since systems aren't used statically, simply calling the method with the name of the class won't work, nor will creating a new instance of the system. This is where the `@In` annotation is useful. To use another compatible system, declare a non-static variable of the system's type and mark it with `@In`. This will automatically put a reference to the actual instance of that system in the variable when it is loaded. Note that this doesn't automatically work for all other systems; only certain designated systems can be filled in with `@In`. Some of these systems include `WorldProvider`, `BlockManager`, `BlockEntityRegistry`, and `EntityManager`, among others.
+Often, one system needs to access the methods in another system in order to do things like place blocks, access entities, etc. However, since systems aren't used statically, simply calling the method with the name of the class won't work, nor will creating a new instance of the system. You need to obtain the actual instance of the system within the engine to use it.
+
+This is where the `@In` annotation is useful. To use another compatible system, declare a non-static variable of the system's type and mark it with `@In`. This will automatically put a reference to the actual instance of that system in the variable when it is loaded. Note that this doesn't automatically work for all other systems; only certain designated systems can be filled in with `@In`. Some of these systems include `WorldProvider`, `BlockManager`, `BlockEntityRegistry`, and `EntityManager`, among others.
