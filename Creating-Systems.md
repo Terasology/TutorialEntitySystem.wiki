@@ -15,7 +15,7 @@ The `BaseComponentSystem` class defines several methods which can be overridden 
 
 ## Event handlers
 
-The main way in which systems perform actions is in reaction to events. This is accomplished through methods which receive events, called handlers. In general, an event handler should have an event as its first parameter followed by a parameter for each component the entity sending the event must have in order to trigger the handler. Most importantly, in order to be recognized as an event handler, the method must be annotated with `@ReceiveEvent`. More information on events can be found [here](https://github.com/PAndaContron/TutorialEventsInteractions).
+The main way in which systems perform actions is in reaction to events. This is accomplished through methods which receive events, called handlers. In general, an event handler should have an event as its first parameter followed by an `EntityRef` for the entity sending the event, then a parameter for each component the entity sending the event must have in order to trigger the handler. Most importantly, in order to be recognized as an event handler, the method must be annotated with `@ReceiveEvent`. More information on events can be found [here](https://github.com/PAndaContron/TutorialEventsInteractions).
 
 ## The `@In` annotation
 
