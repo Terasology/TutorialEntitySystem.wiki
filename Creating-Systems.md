@@ -2,6 +2,19 @@ Systems are Java classes with code triggered by [events](https://github.com/PAnd
 
 There are far less restrictions on system classes than components. Although event handling methods must be public and cannot be static, private and/or static helper methods are allowed. Any types of variables are allowed, however, they should be used primarily for constants. Data should not be stored in variables in system classes because it does not get saved and because it violates the ECS. It's also very important to keep in mind that systems are internally instantiated, not used statically, so instance methods and variables are almost always used.
 
+## Register Mode
+
+The `@RegisterSystem` annotation can take an argument of the enum `RegisterMode`, which determines in what cases the system will be registered. There are four possible values:
+
+|  `RegisterMode` |                                Usage                                |
+|:---------------:|:-------------------------------------------------------------------:|
+| `ALWAYS`        | System is always registered (default)                               |
+| `AUTHORITY`     | System is only registered on the server or in single player         |
+| `CLIENT`        | System is only registered on the client or in single player         |
+| `REMOTE_CLIENT` | System is only registered on a remote client (not in single player) |
+
+`RegisterMode.AUTHORITY` is typically used for server-side logic, which is the bulk of the logic in systems.
+
 ## Inherited methods
 
 The `BaseComponentSystem` class defines several methods which can be overridden to perform actions at important points in the game. All of these methods are void and take no arguments.
