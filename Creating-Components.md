@@ -22,8 +22,14 @@ Components are subject to some restrictions:
 
 Components may set default values for each of their variables as well. When default values are set, they do not need to be provided when defining an entity with the component.
 
+```Java
+public class DisplayComponent implements Component {
+    public int num = 0;
+}
+```
+
+This example defines a `DisplayComponent` with a single field called `num` which defaults to 0.
+
 ## Mapped Containers
 
 A mapped container is any class marked with the `@MappedContainer` annotation. Mapped containers are subject to the same restrictions as components, except that they do not need to have a name ending in `Component` and do not need to implement the `Component` interface. Mapped containers allow for larger components to manage complex data more easily by using objects.
-
-## TODO: add example
