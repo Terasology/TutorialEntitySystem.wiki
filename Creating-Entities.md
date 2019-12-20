@@ -5,10 +5,12 @@ Entities are created using prefabs. These are files with the `.prefab` extension
 Prefabs use the JSON file format with the addition of comments using `//` or `/*`+`*/` just like in Java. The file consists of a root object with a separate object for each component. Each component's name is its class's name with the `Component` at the end removed.
 
 ```JSON
-{
-    "TODO": "add example"
+"Display": {
+    "num": 5
 }
 ```
+
+This example contains a single `DisplayComponent` with a numerical field named `num`.
 
 Each component contains its own information, described in [[Creating Components]]. The types convert from Java to JSON as follows:
 
