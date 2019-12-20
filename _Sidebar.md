@@ -6,3 +6,4 @@
     * [[Creating Systems]]
     * [[Block Entities]]
     * [[Using EntityRefs]]
+    * [[Items]]
