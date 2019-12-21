@@ -32,3 +32,7 @@ Each component contains its own information, described in [[Creating Components]
 | MappedContainer                        | object           |
 
 Prefabs can also have a `parent` field, which defines another prefab which components should be inherited from. This can be used in cases where many entities have the same set of components to avoid typing them several times.
+
+## Related Pages
+* [[Block Entities]]
+* [[Items]]
