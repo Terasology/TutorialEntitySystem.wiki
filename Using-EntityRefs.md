@@ -21,3 +21,6 @@ All events are sent through `EntityRef`s. This is done using the `send` method, 
 ## Null
 
 `EntityRef`s don't use Java's `null` keyword. Rather, they use the special constant `EntityRef.NULL` to represent a null. This helps to prevent `NullPointerException`s which can be very common with Java's `null`. When using entities, always use `EntityRef.NULL` wherever you would normally use `null`, including in placeholder values and null checks.
+
+## Related Pages
+* [[Creating Systems]]
