@@ -31,3 +31,6 @@ The `ItemComponent` is what really makes this an item. It has several fields, bu
     "icon": "module:atlas#name"
 }
 ```
+
+## Related Pages
+* [[Creating Entities]]
