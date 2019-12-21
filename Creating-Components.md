@@ -9,8 +9,8 @@ Components are subject to some restrictions:
     * String
     * Enum
     * Map<String, T>
-    * List<T>
-    * Set<T>
+    * List&lt;T>
+    * Set&lt;T>
     * EntityRef
     * BlockFamily
     * Color4f
