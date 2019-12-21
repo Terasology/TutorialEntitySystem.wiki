@@ -35,3 +35,6 @@ The main way in which systems perform actions is in reaction to events. This is 
 Often, one system needs to access the methods in another system in order to do things like place blocks, access entities, etc. However, since systems aren't used statically, simply calling the method with the name of the class won't work, nor will creating a new instance of the system. You need to obtain the actual instance of the system within the engine to use it.
 
 This is where the `@In` annotation is useful. To use another compatible system, declare a non-static variable of the system's type and mark it with `@In`. This will automatically put a reference to the actual instance of that system in the variable when it is loaded. Note that this doesn't automatically work for all other systems; only certain designated systems can be filled in with `@In`. Some of these systems include `WorldProvider`, `BlockManager`, `BlockEntityRegistry`, and `EntityManager`, among others.
+
+## Related Pages
+* [[Using EntityRefs]]
