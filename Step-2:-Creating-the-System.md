@@ -27,7 +27,7 @@ public void onActivateSay(ActivateEvent event, EntityRef entity, SayComponent sa
 
 The `@ReceiveEvent` annotation marks the method as an event handler. The first parameter, `ActivateEvent event`, indicates that this method receives `ActivateEvent`s, so it will be triggered when the entity is activated. The second parameter is the `EntityRef` for the entity which is receiving the event; in this case, this is the entity being activated. The final parameter is the `SayComponent` on the entity. This parameter both filters the entities which can activate this handler to only those with the component and automatically retrieves the component. Inside the method, the code is relatively simple. The `addMessage` method prints out a string to the console, and the message used is the variable from the `SayComponent`.
 
-`DisplayComponent` Logic
+### `DisplayComponent` Logic
 
 Entities with a `DisplayComponent` should display a floating number on top of them when activated. Activating it should toggle the display on or off. Here is the code for this component:
 
