@@ -43,3 +43,7 @@ Since all of our entities will use the same model, we will put all of that data 
 ```
 
 These components give the entity its model and collision data. Next, we will create separate entities that inherit from this one to use our components.
+
+Previous: [[Step 2: Creating the System]]
+
+Next: [[Step 4: Creating Entities With Our Components]]
