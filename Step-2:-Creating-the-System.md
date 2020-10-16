@@ -46,3 +46,7 @@ public void onActivateDisplay(ActivateEvent event, EntityRef entity, DisplayComp
 ```
 
 The parameters are essentially the same as for the `SayComponent`, except that the type of the third component has been changed to `DisplayComponent`. The code, however, is more complex. In order to add a floating number, the method adds and removes a `FloatingTextComponent` from the entity. The `if`-`else` block checks if the component is already present. If it is, it removes it. If it isn't, then it creates one, sets its variables, and adds it to the entity. This has the effect of toggling the display when activated. The text uses the value set in the `DisplayComponent`.
+
+Previous: [[Step 1: Creating some Components]]
+
+Next: [[Step 3: Creating Entities: Preliminary Work]]
