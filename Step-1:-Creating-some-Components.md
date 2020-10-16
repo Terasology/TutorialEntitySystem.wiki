@@ -19,3 +19,5 @@ public class DisplayComponent implements Component {
 ```
 
 The variable `num` will be displayed when activated, which is set to a default value of 0.
+
+Next: [[Step 2: Creating the System]]
