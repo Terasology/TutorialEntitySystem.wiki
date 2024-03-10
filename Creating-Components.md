@@ -4,6 +4,7 @@ Components are subject to some restrictions:
 1. Although components can technically hold methods, it is not recommended because it violates the boundaries of ECS. Components are for storing data, not executing code.
 2. Components are allowed to create their own constructors; however, they must keep a default constructor (one with no parameters) for internal use by the entity system.
 3. All variables in a component class must be public, and none can be static.
+   In particular, private component fields will not be serialized, so any values will be lost between game sessions.
 4. Components are only allowed to contain variables of certain types (where `T` may be any type on the list):
     * All primitive types
     * String
